@@ -1,0 +1,113 @@
+@import 'tailwindcss';
+
+/* ----------------------------------------------------------------------------
+   LedgerGuard design tokens — warm "trust" palette (Fauna-inspired)
+   ------------------------------------------------------------------------- */
+@theme {
+  /* Surfaces */
+  --color-paper: #faf6ee;
+  --color-paper-deep: #f1e9d8;
+  --color-card: #fffdf8;
+
+  /* Ink */
+  --color-ink: #211c15;
+  --color-ink-soft: #5d5345;
+  --color-ink-faint: #8a7e6c;
+
+  /* Brand accents */
+  --color-terracotta: #dd6b3f;
+  --color-terracotta-deep: #c4572d;
+  --color-sage: #8fa079;
+  --color-gold: #d9a441;
+  --color-clay: #b5543a;
+  --color-dusty: #6e92ab;
+  --color-cream-line: #e7dcc6;
+
+  /* Risk semantics */
+  --color-risk-high: #c4572d;
+  --color-risk-med: #d9a441;
+  --color-risk-low: #8fa079;
+
+  /* Type */
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Radii */
+  --radius-card: 1.75rem;
+  --radius-pill: 999px;
+}
+
+/* ----------------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+::selection {
+  background: var(--color-terracotta);
+  color: #fff;
+}
+
+/* Subtle grid texture used behind dark sections */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Focus visibility for keyboard users */
+:focus-visible {
+  outline: 3px solid var(--color-terracotta);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Honor reduced-motion: disable transitions/animations globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom scrollbar (cosmetic, falls back gracefully) */
+.scroll-soft::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-soft::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
